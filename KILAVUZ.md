@@ -1,7 +1,10 @@
 # EFSANE 360 — Kullanım ve Yayımlama Kılavuzu
 
 Bu klasör, EFSANE projesinin blok, daire planı ve 360° sanal tur sitesidir.
-Statik bir sitedir: HTML, CSS ve JavaScript'ten oluşur. Veritabanı ya da ücretli bir servis gerektirmez.
+Statik bir sitedir: HTML, CSS ve JavaScript'ten oluşur. **GitHub Pages** üzerinde ücretsiz yayımlanır; veritabanı, Netlify ya da ücretli bir servis gerektirmez.
+
+- Depo: https://github.com/harunozdurmus4-beep/efsane360
+- Site: https://harunozdurmus4-beep.github.io/efsane360/  (alan adı bağlanınca: https://efsane360.karatan.com.tr)
 
 ---
 
@@ -35,13 +38,14 @@ EFSANE360/
 │   ├── planlar/            Yerleşim planı, kat planları, daire planları
 │   ├── bloklar/            Blok görselleri (render vb., isteğe bağlı)
 │   └── yuklemeler/         Diğer görseller
-├── admin/                  Yönetim paneli (Decap CMS)
+├── admin/                  Yönetim paneli (Sveltia CMS)
 │   ├── index.html
 │   └── config.yml
-└── netlify.toml            Netlify ayarları (kısa adresler: /a-blok, /b-blok …)
+├── a-blok/ … d-blok/       Kısa adres yönlendirmeleri
+└── .nojekyll               GitHub Pages ayarı (silmeyin)
 ```
 
-**Kısa paylaşım adresleri:** `efsane360.karatan.com.tr/a-blok`, `/b-blok`, `/c-blok`, `/cc-blok` (Ç), `/d-blok`
+**Kısa paylaşım adresleri:** site adresinin sonuna `/a-blok/`, `/b-blok/`, `/c-blok/`, `/cc-blok/` (Ç), `/d-blok/`
 
 ---
 
@@ -62,14 +66,14 @@ Belirli bir odaya doğrudan link verilebilir: `tur.html?b=a&t=1-4-7#2-e-yatak-od
 | D Blok | — | — | — | — | — |
 
 Her eşleşme hem ZIP adına hem de turun kendi içindeki başlığa ("EFSANE A BLOK 3+1 DAİRE 1-4-7" vb.) göre yapıldı.
-Eski Netlify tur adresleri `content/tours.json` içinde yedek olarak duruyor ama kullanılmıyor.
+Eski tur adresleri `content/tours.json` içinde yedek olarak duruyor ama kullanılmıyor.
 
 ### Yeni tur eklemek / turu değiştirmek
 1. Marzipano Tool'dan turu ZIP olarak dışa aktarın.
 2. ZIP'i açın. `app-files` içindeki **data.js** dosyasını ve **tiles** klasörünü `turlar/<blok>-<daireler>/` klasörüne kopyalayın (ör. `turlar/d-1-4-5-8-9-12/`). Turu değiştiriyorsanız eski klasörün içeriğini silip yenisini koyun.
 3. `content/tours.json` içinde ilgili kaydın `"klasor"` değerini bu klasör yapın ve `"aktif": true` olduğundan emin olun.
 4. Daire planında (`content/bloklar/<blok>.json`) `"tur"` alanı bu kaydın `"anahtar"` değerini göstermeli.
-5. Siteyi yeniden yayımlayın.
+5. Değişikliği GitHub'a gönderin (bkz. Bölüm 4); site kendiliğinden güncellenir.
 
 Tur dosyaları büyük olduğu için (her biri 25–40 MB) yönetim panelinden yüklenmez; dosya olarak eklenir.
 
@@ -77,94 +81,66 @@ Tur dosyaları büyük olduğu için (her biri 25–40 MB) yönetim panelinden y
 
 ## 3. İçerik nasıl güncellenir?
 
-### Yol A — Yönetim paneli (önerilen, kurulum gerekir: bkz. Bölüm 5)
+### Yol A — Yönetim paneli (önerilen)
 
-1. `https://efsane360.karatan.com.tr/admin` adresine gidin ve **GitHub ile giriş** yapın.
-2. **Bloklar ve Daireler** bölümünde bloğu açın:
-   - Daire numarası, tip, net, brüt ve genel brüt alanları değiştirin.
-   - **Mahal listesi**ndeki sıra, plandaki 1, 2, 3… numaralarıyla aynı olmalıdır.
-   - **Daire planı** ve **Kat planı** alanlarında yeni görsel yükleyebilirsiniz.
-   - **Durum** alanını "Hazırlanıyor" yaparsanız blok sitede "planlar hazırlanıyor" olarak görünür.
-3. **Ayarlar → 360° Sanal Turlar**: Tur adresini değiştirin veya yeni tur ekleyin. Sonra daire planının "360° sanal tur" alanından bu turu seçin.
-4. **Kaydet** dediğinizde değişiklik **taslak** olur. Netlify birkaç dakika içinde taslağın **önizleme adresini** hazırlar; panelde "Önizlemeyi görüntüle" ile kontrol edin.
-5. Durumu **Yayına hazır** yapıp **Yayımla**'ya basın. Yaklaşık 1 dakika içinde canlı sitede görünür.
+**Bir kerelik: giriş anahtarı (token) oluşturma**
+1. GitHub'a girin → sağ üst profil resmi → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Token name: `EFSANE panel` · Expiration: en uzun süreyi seçin (süre dolunca yenisini oluşturursunuz).
+3. Repository access: **Only select repositories → efsane360**.
+4. Permissions → Repository permissions → **Contents: Read and write**.
+5. **Generate token** → çıkan `github_pat_…` ile başlayan anahtarı kopyalayıp güvenli bir yere kaydedin. (Kimseyle paylaşmayın; şifre gibidir.)
 
-### Yol B — Dosyaları elle düzenleme (panelsiz)
+**Her güncellemede**
+1. Site adresinin sonuna `/admin/` ekleyerek paneli açın (ör. `https://harunozdurmus4-beep.github.io/efsane360/admin/`).
+2. **Sign In with Token** → anahtarı yapıştırın.
+3. **Bloklar ve Daireler** bölümünde bloğu açın:
+   - Daire numarası, tip, net / brüt / genel brüt alanlarını değiştirin.
+   - **Mahal listesi**ndeki sıra plandaki 1, 2, 3… numaralarıyla aynı olmalıdır.
+   - **Daire planı** ve **Kat planı** alanlarından yeni görsel yükleyebilirsiniz.
+   - **Durum** "Hazırlanıyor" yapılırsa blok sitede "planlar hazırlanıyor" olarak görünür.
+4. **Ayarlar → 360° Sanal Turlar**: turları açıp kapatabilir, adreslerini düzenleyebilirsiniz.
+5. **Save** dediğinizde değişiklik GitHub'a kaydedilir ve yaklaşık **1–2 dakika** içinde sitede görünür.
+   Panel düzenleme ekranında değişikliğinizi kaydetmeden önce kontrol edin; kaydedilen her değişiklik doğrudan yayına girer. Hata olursa aynı alanı düzeltip yeniden kaydetmeniz yeterlidir; GitHub her eski sürümü saklar.
 
-- **Tur bağlantısı değiştirmek:** `content/tours.json` dosyasında ilgili satırdaki `"url"` değerini değiştirin. Turu göstermek için `"aktif": true` yazın.
-- **m², mahal veya daire numarası değiştirmek:** `content/bloklar/<blok>.json` dosyasında değeri değiştirin.
-- **Plan görselini değiştirmek:** Yeni görseli `assets/planlar/` içine **aynı dosya adıyla** koyun. Örneğin A Blok daire planının adı `a-1-4-7-daire.jpg`, kat planının adı `a-1-4-7-kat.jpg`. Farklı bir ad kullanırsanız JSON'daki `"daire_plani"` ya da `"kat_plani"` değerini de güncelleyin.
-- **Yerleşim planını değiştirmek:** `assets/planlar/yerlesim-plani.jpg` dosyasını değiştirin. Bloklar görselde başka bir yere düşerse `content/site.json` içindeki `"isaretler"` alanındaki yüzde değerlerini düzeltin (sol, üst, genişlik, yükseklik; görselin yüzdesi olarak).
-- Dosyaları Not Defteri veya VS Code ile açabilirsiniz. Tırnak ve virgüllere dikkat edin.
-- Değişiklikten sonra siteyi yeniden yayımlayın (bkz. Bölüm 4).
+### Yol B — Dosyaları elle düzenleme
+
+- **m², mahal, daire numarası:** `content/bloklar/<blok>.json`
+- **Tur ayarları:** `content/tours.json`
+- **Plan görseli:** yeni görseli `assets/planlar/` içine **aynı dosya adıyla** koyun (ör. `a-1-4-7-daire.jpg`, `a-1-4-7-kat.jpg`). Farklı ad kullanırsanız JSON'daki `"daire_plani"` / `"kat_plani"` değerini de değiştirin.
+- **Yerleşim planı:** `assets/planlar/yerlesim-plani.jpg`. Bloklar görselde başka yere düşerse `content/site.json` içindeki `"isaretler"` yüzde değerlerini düzeltin.
+- Küçük bir dosyayı doğrudan GitHub sitesinde de düzenleyebilirsiniz: depoda dosyayı açın → kalem simgesi → değiştirin → **Commit changes**.
 
 ### Görsel önerileri
-- Daire planları: en az **1600 px** uzun kenar, JPG (kalite %85). PNG de olur.
-- Kat planları: en az **800 px** genişlik. Dairenin konumu planda vurgulanmış olmalı.
-- Yerleşim planı: en az **2000 px** genişlik.
+- Daire planları: en az **1600 px** uzun kenar, JPG. Kat planları: en az **800 px**. Yerleşim planı: en az **2000 px** genişlik.
 
 ---
 
-## 4. Netlify'da yayımlama
+## 4. Yayımlama (GitHub Pages)
 
-### Hızlı yol (sürükle-bırak, panel çalışmaz)
-1. https://app.netlify.com → **Add new site → Deploy manually**
-2. `EFSANE360` klasörünü (veya `EFSANE360-netlify.zip` dosyasını) sürükleyip bırakın. Yaklaşık 180 MB olduğundan yükleme internet hızınıza göre birkaç dakika sürebilir.
-3. Sonraki güncellemelerde: site → **Deploys** → yeni ZIP'i sürükleyip bırakın.
+Site, GitHub deposunun `main` dalından **GitHub Pages** ile otomatik yayımlanır. Depoya giren her değişiklik (panelden, GitHub sitesinden veya bilgisayardan) 1–2 dakika içinde siteye yansır. Yayın durumunu depoda **Actions** sekmesinden görebilirsiniz.
 
-### Kalıcı yol (GitHub + Netlify, panel çalışır)
-1. https://github.com adresinde ücretsiz hesap açın (varsa geçin).
-2. **New repository** → adı `efsane360` → Private veya Public → **Create**.
-3. Site yaklaşık 8.000 dosya ve 180 MB olduğu için GitHub'ın web sayfasından yükleme yapılamaz (100 dosya sınırı). Ücretsiz **GitHub Desktop** programını kurun (https://desktop.github.com):
-   **File → Clone repository** → `efsane360` → bilgisayarınızda bir klasör seçin → bu sitenin tüm dosyalarını o klasöre kopyalayın → **Commit to main** → **Push origin**.
-4. Netlify → **Add new site → Import an existing project → GitHub** → `efsane360` deposunu seçin.
-   - Build command: **boş bırakın**. Publish directory: `.`
-   - **Deploy** deyin.
-5. Bundan sonra panelde ya da GitHub'da yapılan her değişiklik Netlify'da otomatik yayımlanır.
+**Bilgisayardaki klasörden göndermek** (çok sayıda dosya ya da yeni tur eklerken):
+- Ücretsiz **GitHub Desktop** (https://desktop.github.com) → File → Add local repository → `Desktop\EFSANE360` → değişiklikleri görün → **Commit to main** → **Push origin**.
 
 ---
 
-## 5. Yönetim panelini açma (bir kerelik, ücretsiz)
+## 5. Özel alan adı: efsane360.karatan.com.tr
 
-**Neden gerekli?** Panel, değişiklikleri sitenin GitHub deposuna kaydeder; Netlify de oradan yeniden yayımlar. Giriş için GitHub hesabı kullanılır, Netlify bu girişi aracı olarak doğrular. Ücretli bir servis yoktur.
+**Mevcut durum (04.12.2026):** `karatan.com.tr` DNS'i **Metunic**'te. `efsane360` kaydı şu an eski bir Netlify tur sitesine (`sparkling-llama-7b742e.netlify.app`) gidiyor ve B Blok 2+1 turunu gösteriyor.
 
-1. `admin/config.yml` dosyasında depo zaten ayarlı: `repo: harunozdurmus4-beep/efsane360`.
-   GitHub'da depoyu tam olarak **efsane360** adıyla açın. Başka bir ad verirseniz bu satırı da değiştirin.
-2. GitHub → sağ üst profil → **Settings → Developer settings → OAuth Apps → New OAuth App**
-   - Application name: `EFSANE 360 Panel`
-   - Homepage URL: `https://efsane360.karatan.com.tr`
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
-   - **Register** → **Client ID**'yi kopyalayın → **Generate a new client secret** → Secret'ı kopyalayın.
-3. Netlify → siteniz → **Site configuration → Access & security → OAuth → Install provider**
-   - Provider: **GitHub**, Client ID ve Client Secret'ı yapıştırın → **Install**.
-4. `https://efsane360.karatan.com.tr/admin` → **GitHub ile giriş**.
-   - Panele yalnızca depoya yazma yetkisi olan GitHub hesapları girebilir. Başka bir çalışana yetki vermek için GitHub deposunda **Settings → Collaborators** bölümünden ekleyin.
+**Bağlama adımları** (yalnızca `efsane360` kaydı değişir; karatan.com.tr ana sitesine, www, MX ve diğer kayıtlara dokunulmaz):
+1. Metunic panelinde **yalnızca** `efsane360` CNAME kaydının hedefini değiştirin:
+   - Tür: `CNAME` · Ad/Host: `efsane360` · Hedef: `harunozdurmus4-beep.github.io`
+2. GitHub deposunda **Settings → Pages → Custom domain** alanına `efsane360.karatan.com.tr` yazıp **Save** deyin. GitHub DNS'i kontrol eder.
+3. Kontrol yeşil olunca **Enforce HTTPS** kutusunu işaretleyin (sertifika birkaç dakika ile birkaç saat içinde hazırlanır).
+4. `https://efsane360.karatan.com.tr` adresinde yeni ana sayfa açılmalı.
+5. İsterseniz eski Netlify sitesinden alan adını kaldırabilir veya siteyi silebilirsiniz; DNS değiştikten sonra artık kullanılmaz.
+6. Alan adı bağlandıktan sonra `admin/config.yml` içindeki `site_url` ve `display_url` satırlarını `https://efsane360.karatan.com.tr/` yapın.
 
----
-
-## 6. Özel alan adı: efsane360.karatan.com.tr
-
-**Mevcut durum (04.12.2026'da kontrol edildi):**
-- `karatan.com.tr` alan adının DNS'i **Metunic** üzerinde (ns1/ns2.metunic.com.tr).
-- `efsane360.karatan.com.tr` için zaten bir **CNAME** kaydı var: `sparkling-llama-7b742e.netlify.app`.
-- Bu adres şu anda **B Blok 2+1 sanal turunu** gösteriyor. Yani alt alan adı daha önce bir tur sitesine bağlanmış.
-
-**Yeni siteye taşıma adımları** (yalnızca efsane360 etkilenir; karatan.com.tr ana sitesine ve diğer kayıtlara dokunulmaz):
-1. Netlify'da **sparkling-llama-7b742e** sitesini açın → **Domain management** → `efsane360.karatan.com.tr` → **Remove**.
-   (B Blok 2+1 turu `efsanebblok21.netlify.app` adresinde yayında kalmaya devam eder.)
-2. Yeni EFSANE 360 sitesinde → **Domain management → Add a domain** → `efsane360.karatan.com.tr` → **Verify / Add**.
-3. Netlify size yeni sitenin adını gösterir (ör. `efsane-360.netlify.app`). Metunic panelinde **yalnızca** `efsane360` CNAME kaydının hedefini bu adla değiştirin:
-   - Tür: `CNAME` · Ad/Host: `efsane360` · Hedef: `<yeni-site-adı>.netlify.app`
-   - Başka hiçbir kaydı (A, MX, www vb.) değiştirmeyin ve silmeyin.
-4. Birkaç dakika ile birkaç saat içinde Netlify **HTTPS sertifikasını** kendiliğinden kurar (Domain management → HTTPS bölümünde "Certificate" görünür).
-5. Kontrol: `https://efsane360.karatan.com.tr` adresinde yeni ana sayfa açılmalı.
-
-> Not: Bu adımları sizin yapmanız gerekiyor. Taşıma işlemi henüz yapılmadı.
+> Not: Bu adımlar henüz yapılmadı. DNS değişmeden özel alan adı çalışmaz.
 
 ---
 
-## 7. Bilgisayarda önizleme
+## 6. Bilgisayarda önizleme
 
-Sayfalar içerikleri `content/` klasöründen okuduğu için `index.html` dosyasına çift tıklamak çalışmaz (tarayıcılar buna izin vermez). Bilgisayarda görmek için:
-- Bu klasörde bir komut penceresi açıp `npx serve .` yazın ve çıkan adresi açın, **veya**
-- ZIP'i Netlify'a sürükleyip bırakın ve verilen geçici adresten bakın.
+Sayfalar içerikleri `content/` klasöründen okuduğu için `index.html` dosyasına çift tıklamak çalışmaz. Önizleme için en kolayı değişikliği gönderip yayındaki siteye bakmaktır.

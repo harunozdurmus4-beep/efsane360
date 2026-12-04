@@ -1,7 +1,8 @@
 # =========================================================
-# EFSANE 360 — Yönetim paneli ayarları (Decap CMS)
-# Kurulumda yalnızca aşağıdaki "repo" satırını kendi GitHub
-# kullanıcı adınızla değiştirin. Gerisine dokunmanız gerekmez.
+# EFSANE 360 — Yönetim paneli ayarları (Sveltia CMS)
+# Panel: <site adresi>/admin/ — GitHub erişim anahtarı (token) ile giriş.
+# Kaydedilen her değişiklik GitHub'a yazılır, GitHub Pages siteyi
+# yaklaşık 1 dakika içinde yeniden yayımlar.
 # =========================================================
 backend:
   name: github
@@ -14,13 +15,8 @@ backend:
     uploadMedia: "Görsel yüklendi: {{path}}"
     deleteMedia: "Görsel silindi: {{path}}"
 
-# Taslak → İncelemede → Yayına hazır akışı. Her taslak için Netlify
-# bir önizleme adresi üretir; yayımlamadan önce oradan kontrol edersiniz.
-publish_mode: editorial_workflow
-
-locale: tr
-site_url: https://efsane360.karatan.com.tr
-display_url: https://efsane360.karatan.com.tr
+site_url: https://harunozdurmus4-beep.github.io/efsane360/
+display_url: https://harunozdurmus4-beep.github.io/efsane360/
 
 # Yüklenen plan görselleri bu klasöre kaydedilir
 media_folder: assets/planlar
@@ -42,7 +38,7 @@ collections:
                 options: [ { label: "Yayında", value: "aktif" }, { label: "Hazırlanıyor (planlar gizli)", value: "hazirlaniyor" } ] }
             - { label: "Hazırlanıyor mesajı", name: "aciklama", widget: text, required: false }
             - { label: "Blok görseli (isteğe bağlı)", name: "kapak", widget: image, required: false, choose_url: false,
-                media_folder: "/assets/bloklar", public_folder: "/assets/bloklar" }
+                media_folder: "/assets/bloklar", public_folder: "assets/bloklar" }
             - label: "Daire planları"
               name: "tipler"
               widget: list
