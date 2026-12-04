@@ -1,0 +1,56 @@
+{
+  "id": "b",
+  "ad": "B Blok",
+  "harf": "B",
+  "durum": "aktif",
+  "aciklama": "",
+  "kapak": "",
+  "tipler": [
+    {
+      "id": "1-3-5",
+      "daireler": "1-3-5",
+      "tip": "2+1",
+      "kat_plani": "assets/planlar/b-1-3-5-kat.jpg",
+      "daire_plani": "assets/planlar/b-1-3-5-daire.jpg",
+      "mahaller": [
+        { "ad": "HOL", "m2": 18 },
+        { "ad": "SALON", "m2": 30 },
+        { "ad": "MUTFAK", "m2": 20 },
+        { "ad": "EB. YATAK ODASI", "m2": 13 },
+        { "ad": "YATAK ODASI", "m2": 24 },
+        { "ad": "BANYO", "m2": 8 },
+        { "ad": "EB. BANYO", "m2": 7 },
+        { "ad": "BALKON", "m2": 5 }
+      ],
+      "net": 125,
+      "brut": 140,
+      "genel_brut": 160,
+      "tur": "b-2+1"
+    },
+    {
+      "id": "2-4-6",
+      "daireler": "2-4-6",
+      "tip": "3+1",
+      "kat_plani": "assets/planlar/b-2-4-6-kat.jpg",
+      "daire_plani": "assets/planlar/b-2-4-6-daire.jpg",
+      "mahaller": [
+        { "ad": "HOL", "m2": 10 },
+        { "ad": "HOL", "m2": 7 },
+        { "ad": "SALON", "m2": 43 },
+        { "ad": "MUTFAK", "m2": 20 },
+        { "ad": "EB. YATAK ODASI", "m2": 22 },
+        { "ad": "YATAK ODASI", "m2": 15 },
+        { "ad": "YATAK ODASI", "m2": 15 },
+        { "ad": "BANYO", "m2": 4 },
+        { "ad": "EB. BANYO", "m2": 5 },
+        { "ad": "WC", "m2": 4 },
+        { "ad": "BALKON", "m2": 5 },
+        { "ad": "BALKON", "m2": 5 }
+      ],
+      "net": 155,
+      "brut": 175,
+      "genel_brut": 195,
+      "tur": "b-3+1"
+    }
+  ]
+}

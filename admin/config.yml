@@ -1,0 +1,135 @@
+# =========================================================
+# EFSANE 360 — Yönetim paneli ayarları (Decap CMS)
+# Kurulumda yalnızca aşağıdaki "repo" satırını kendi GitHub
+# kullanıcı adınızla değiştirin. Gerisine dokunmanız gerekmez.
+# =========================================================
+backend:
+  name: github
+  repo: harunozdurmus4-beep/efsane360
+  branch: main
+  commit_messages:
+    create: "{{collection}} eklendi: {{slug}}"
+    update: "{{collection}} güncellendi: {{slug}}"
+    delete: "{{collection}} silindi: {{slug}}"
+    uploadMedia: "Görsel yüklendi: {{path}}"
+    deleteMedia: "Görsel silindi: {{path}}"
+
+# Taslak → İncelemede → Yayına hazır akışı. Her taslak için Netlify
+# bir önizleme adresi üretir; yayımlamadan önce oradan kontrol edersiniz.
+publish_mode: editorial_workflow
+
+locale: tr
+site_url: https://efsane360.karatan.com.tr
+display_url: https://efsane360.karatan.com.tr
+
+# Yüklenen plan görselleri bu klasöre kaydedilir
+media_folder: assets/planlar
+public_folder: assets/planlar
+
+collections:
+  - name: bloklar
+    label: "Bloklar ve Daireler"
+    editor: { preview: false }
+    files:
+      - label: "A Blok"
+        name: a
+        file: content/bloklar/a.json
+        fields: &blok_alanlari
+            - { label: "Blok kimliği", name: "id", widget: hidden }
+            - { label: "Blok adı", name: "ad", widget: string }
+            - { label: "Harf", name: "harf", widget: string }
+            - { label: "Durum", name: "durum", widget: select,
+                options: [ { label: "Yayında", value: "aktif" }, { label: "Hazırlanıyor (planlar gizli)", value: "hazirlaniyor" } ] }
+            - { label: "Hazırlanıyor mesajı", name: "aciklama", widget: text, required: false }
+            - { label: "Blok görseli (isteğe bağlı)", name: "kapak", widget: image, required: false, choose_url: false,
+                media_folder: "/assets/bloklar", public_folder: "/assets/bloklar" }
+            - label: "Daire planları"
+              name: "tipler"
+              widget: list
+              summary: "Daire {{fields.daireler}} — {{fields.tip}}"
+              fields:
+                    - { label: "Bağlantı kimliği", name: "id", widget: string,
+                        hint: "Sayfa adresinde kullanılır. Genelde daire numaralarıyla aynıdır (ör. 1-4-7). Yalnızca rakam, küçük harf ve tire.",
+                        pattern: ['^[a-z0-9-]+$', 'Yalnızca rakam, küçük harf ve tire kullanın'] }
+                    - { label: "Daire numaraları", name: "daireler", widget: string, hint: "Tire ile ayırın. Ör: 1-4-7" }
+                    - { label: "Daire tipi", name: "tip", widget: select, options: ["1+1", "2+1", "3+1", "4+1", "5+1"] }
+                    - { label: "Kat planı (dairenin katta yeri)", name: "kat_plani", widget: image, required: false, choose_url: false }
+                    - { label: "Daire planı", name: "daire_plani", widget: image, choose_url: false,
+                        hint: "Plandaki numaralar aşağıdaki mahal sırasıyla aynı olmalı." }
+                    - label: "Mahal listesi"
+                      name: "mahaller"
+                      widget: list
+                      summary: "{{fields.ad}} — {{fields.m2}} m²"
+                      hint: "Sıra, plandaki daire içindeki numaraları belirler (1, 2, 3…)."
+                      fields:
+                        - { label: "Mahal adı", name: "ad", widget: string }
+                        - { label: "Alan (m²)", name: "m2", widget: number, value_type: float, min: 0 }
+                    - { label: "Net alan (m²)", name: "net", widget: number, value_type: float }
+                    - { label: "Brüt alan (m²)", name: "brut", widget: number, value_type: float }
+                    - { label: "Genel brüt alan (m²)", name: "genel_brut", widget: number, value_type: float }
+                    - label: "360° sanal tur"
+                      name: "tur"
+                      widget: relation
+                      required: false
+                      collection: ayarlar
+                      file: turlar
+                      search_fields: ["turlar.*.anahtar"]
+                      value_field: "turlar.*.anahtar"
+                      display_fields: ["turlar.*.anahtar"]
+                      hint: "Önce 'Ayarlar → 360° Sanal Turlar' bölümünde turu ekleyin, sonra buradan seçin."
+      - { label: "B Blok", name: "b", file: "content/bloklar/b.json", fields: *blok_alanlari }
+      - { label: "C Blok", name: "c", file: "content/bloklar/c.json", fields: *blok_alanlari }
+      - { label: "Ç Blok", name: "cc", file: "content/bloklar/cc.json", fields: *blok_alanlari }
+      - { label: "D Blok", name: "d", file: "content/bloklar/d.json", fields: *blok_alanlari }
+
+  - name: ayarlar
+    label: "Ayarlar"
+    editor: { preview: false }
+    files:
+      - label: "360° Sanal Turlar"
+        name: turlar
+        file: content/tours.json
+        fields:
+          - label: "Turlar"
+            name: turlar
+            widget: list
+            summary: "{{fields.anahtar}} — {{fields.url}}"
+            fields:
+              - { label: "Kısa ad", name: "anahtar", widget: string, hint: "Ör: b-2+1. Daire planında bu adı seçeceksiniz." }
+              - { label: "Blok", name: "blok", widget: string }
+              - { label: "Daire tipi", name: "tip", widget: string }
+              - { label: "Daireler", name: "daireler", widget: string, required: false }
+              - { label: "Site içindeki tur klasörü", name: "klasor", widget: string, required: false,
+                  hint: "Ör: turlar/a-1-4-7. Doluysa tur sitenin kendi görüntüleyicisinde açılır. Yeni tur klasörleri panelden değil, dosya olarak eklenir (Kılavuz bölüm 3)." }
+              - { label: "Dış tur adresi (yedek)", name: "url", widget: string, required: false,
+                  hint: "Klasör boşsa bu adres yeni sekmede açılır.",
+                  pattern: ['^(https://.*)?$', 'Adres https:// ile başlamalı'] }
+              - { label: "Sitede göster", name: "aktif", widget: boolean, default: true,
+                  hint: "Kapalıysa buton '360° Tur Yakında' olarak görünür." }
+              - { label: "Not", name: "not", widget: text, required: false }
+
+      - label: "Ana Sayfa ve Yerleşim Planı"
+        name: site
+        file: content/site.json
+        fields:
+          - { label: "Proje adı", name: "proje_adi", widget: string }
+          - { label: "Slogan", name: "slogan", widget: string }
+          - { label: "Firma", name: "firma", widget: string }
+          - { label: "Karşılama metni", name: "karsilama", widget: text }
+          - { label: "Yerleşim bölümü başlığı", name: "yerlesim_basligi", widget: string }
+          - { label: "Yerleşim bölümü açıklaması", name: "yerlesim_aciklama", widget: text }
+          - { label: "Yerleşim planı görseli", name: "yerlesim_plani", widget: image, choose_url: false,
+              hint: "Görseli değiştirirseniz blok tıklama alanlarının konumunu da kontrol edin." }
+          - { label: "Blok sırası", name: "blok_sirasi", widget: list, hint: "a, b, c, cc (Ç), d" }
+          - label: "Yerleşim planındaki tıklama alanları"
+            name: isaretler
+            widget: list
+            summary: "{{fields.blok}}"
+            hint: "Değerler görselin genişlik/yüksekliğine göre yüzde (%) cinsindendir."
+            fields:
+              - { label: "Blok kimliği", name: "blok", widget: string }
+              - { label: "Soldan %", name: "sol", widget: number, value_type: float }
+              - { label: "Üstten %", name: "ust", widget: number, value_type: float }
+              - { label: "Genişlik %", name: "genislik", widget: number, value_type: float }
+              - { label: "Yükseklik %", name: "yukseklik", widget: number, value_type: float }
+          - { label: "Alt bilgi notu", name: "alt_not", widget: text }

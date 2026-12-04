@@ -1,0 +1,33 @@
+{
+  "id": "cc",
+  "ad": "Ç Blok",
+  "harf": "Ç",
+  "durum": "aktif",
+  "aciklama": "",
+  "kapak": "",
+  "tipler": [
+    {
+      "id": "1-2-3-4-5-6",
+      "daireler": "1-2-3-4-5-6",
+      "tip": "3+1",
+      "kat_plani": "assets/planlar/cc-1-6-kat.jpg",
+      "daire_plani": "assets/planlar/cc-1-6-daire.jpg",
+      "mahaller": [
+        { "ad": "HOL", "m2": 15 },
+        { "ad": "SALON", "m2": 25 },
+        { "ad": "MUTFAK", "m2": 15 },
+        { "ad": "YATAK ODASI", "m2": 12 },
+        { "ad": "YATAK ODASI", "m2": 12 },
+        { "ad": "EB. YATAK ODASI", "m2": 26 },
+        { "ad": "BANYO", "m2": 7 },
+        { "ad": "E. BANYO", "m2": 7 },
+        { "ad": "BALKON", "m2": 5 },
+        { "ad": "BALKON", "m2": 6 }
+      ],
+      "net": 130,
+      "brut": 145,
+      "genel_brut": 170,
+      "tur": "cc-3+1"
+    }
+  ]
+}

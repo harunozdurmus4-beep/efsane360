@@ -1,0 +1,32 @@
+# Derleme adımı yok: site olduğu gibi yayımlanır.
+[build]
+  publish = "."
+  command = ""
+
+# Paylaşması kolay kısa adresler: efsane360.karatan.com.tr/a-blok gibi
+[[redirects]]
+  from = "/a-blok"
+  to = "/blok.html?b=a"
+  status = 301
+[[redirects]]
+  from = "/b-blok"
+  to = "/blok.html?b=b"
+  status = 301
+[[redirects]]
+  from = "/c-blok"
+  to = "/blok.html?b=c"
+  status = 301
+[[redirects]]
+  from = "/cc-blok"
+  to = "/blok.html?b=cc"
+  status = 301
+[[redirects]]
+  from = "/d-blok"
+  to = "/blok.html?b=d"
+  status = 301
+
+# İçerik dosyaları her zaman güncel okunsun
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -1,0 +1,33 @@
+{
+  "id": "a",
+  "ad": "A Blok",
+  "harf": "A",
+  "durum": "aktif",
+  "aciklama": "",
+  "kapak": "",
+  "tipler": [
+    {
+      "id": "1-4-7",
+      "daireler": "1-4-7",
+      "tip": "3+1",
+      "kat_plani": "assets/planlar/a-1-4-7-kat.jpg",
+      "daire_plani": "assets/planlar/a-1-4-7-daire.jpg",
+      "mahaller": [
+        { "ad": "HOL", "m2": 13 },
+        { "ad": "SALON", "m2": 25 },
+        { "ad": "MUTFAK", "m2": 13 },
+        { "ad": "EB. YATAK ODASI", "m2": 17 },
+        { "ad": "YATAK ODASI", "m2": 18 },
+        { "ad": "YATAK ODASI", "m2": 13 },
+        { "ad": "BANYO", "m2": 5 },
+        { "ad": "EB. BANYO", "m2": 6 },
+        { "ad": "BALKON", "m2": 5 },
+        { "ad": "BALKON", "m2": 5 }
+      ],
+      "net": 120,
+      "brut": 135,
+      "genel_brut": 155,
+      "tur": "a-3+1"
+    }
+  ]
+}

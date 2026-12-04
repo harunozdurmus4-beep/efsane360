@@ -1,0 +1,18 @@
+{
+  "proje_adi": "EFSANE",
+  "slogan": "prestijli bir yaşam",
+  "firma": "Karatan İnşaat",
+  "karsilama": "Blokları, daire planlarını ve 360° sanal turları tek yerden inceleyin.",
+  "yerlesim_basligi": "Projenizi keşfedin",
+  "yerlesim_aciklama": "İncelemek istediğiniz bloğun üzerine dokunun veya aşağıdan bir blok seçin.",
+  "yerlesim_plani": "assets/planlar/yerlesim-plani.jpg",
+  "blok_sirasi": ["a", "b", "c", "cc", "d"],
+  "isaretler": [
+    { "blok": "a", "sol": 31.4, "ust": 52.3, "genislik": 7.7, "yukseklik": 13.6 },
+    { "blok": "b", "sol": 31.8, "ust": 65.9, "genislik": 7.3, "yukseklik": 10.2 },
+    { "blok": "c", "sol": 39.1, "ust": 66.4, "genislik": 6.8, "yukseklik": 9.8 },
+    { "blok": "cc", "sol": 47.7, "ust": 63.6, "genislik": 6.4, "yukseklik": 12.5 },
+    { "blok": "d", "sol": 56.8, "ust": 53.4, "genislik": 6.7, "yukseklik": 11.4 }
+  ],
+  "alt_not": "KARATAN İNŞAAT MİMARİ PLANLARDA VE GÖRSELLERDE DEĞİŞİKLİK YAPMA HAKKINI SAKLI TUTAR."
+}
