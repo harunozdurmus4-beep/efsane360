@@ -25,6 +25,16 @@
       "net": 125,
       "brut": 140,
       "genel_brut": 160,
+      "plan_odalari": [
+        { "ad": "Salon", "sahne": "0-salon-360", "alan": "38.5 65.5 75.5 91" },
+        { "ad": "Mutfak", "sahne": "1-mutfak-360", "alan": "14 49.5 35.5 81.5" },
+        { "ad": "Ebeveyn Yatak Odası", "sahne": "2-eyatak-odasi-360", "alan": "48 23.5 75.5 40" },
+        { "ad": "Yatak Odası", "sahne": "3-yatak-odasi-360", "alan": "12.5 11.5 47 36.5" },
+        { "ad": "Hol", "sahne": "4-hol1-360", "alan": "12.5 37.5 47.5 48; 37 34 47.5 37.5" },
+        { "ad": "Hol", "sahne": "5-hol2-360", "alan": "36 48 47.5 64.5" },
+        { "ad": "Ebeveyn Banyo", "sahne": "6-e-banyo-360", "alan": "53 41.5 75.5 50" },
+        { "ad": "Banyo", "sahne": "7-banyo-360", "alan": "48.5 50 75.5 64.5" }
+      ],
       "tur": "b-2+1"
     },
     {
@@ -50,6 +60,20 @@
       "net": 155,
       "brut": 175,
       "genel_brut": 195,
+      "plan_odalari": [
+        { "ad": "Salon", "sahne": "0-salon-360", "alan": "42 64 72 90" },
+        { "ad": "Salon (yemek alanı)", "sahne": "1-salon-3601", "alan": "16 64 42 83; 27 83 42 90" },
+        { "ad": "Mutfak", "sahne": "2-mutfak-360", "alan": "75 48 93 81.5" },
+        { "ad": "Ebeveyn Yatak Odası", "sahne": "3-eyatak-odasi-360", "alan": "26.5 12 57 25; 42.5 25 52 40" },
+        { "ad": "Yatak Odası", "sahne": "4-yatak-odasi-1-360", "alan": "15.5 48 44 62.5" },
+        { "ad": "Yatak Odası", "sahne": "5-yatak-odasi-2-360", "alan": "15.5 28.5 40 46.5" },
+        { "ad": "Hol", "sahne": "6-hol-3601", "alan": "65 40 80 52" },
+        { "ad": "Hol", "sahne": "7-hol-3602", "alan": "65 52 73.5 63.5" },
+        { "ad": "Hol", "sahne": "8-hol-3603", "alan": "40 40.5 65 46.5" },
+        { "ad": "Ebeveyn Banyo", "sahne": "9-ebanyo-360", "alan": "53 26.5 64.5 39.5" },
+        { "ad": "Banyo", "sahne": "10-banyo-360", "alan": "45.5 55.5 63 62.5" },
+        { "ad": "WC", "sahne": "11-wc-360", "alan": "45.5 47.5 63 54.5" }
+      ],
       "tur": "b-3+1"
     }
   ]

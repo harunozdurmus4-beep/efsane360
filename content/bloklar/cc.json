@@ -27,6 +27,17 @@
       "net": 130,
       "brut": 145,
       "genel_brut": 170,
+      "plan_odalari": [
+        { "ad": "Salon", "sahne": "0-salon-360", "alan": "33 69.5 74.5 91" },
+        { "ad": "Mutfak", "sahne": "1-mutfak-360", "alan": "5 63 30 83" },
+        { "ad": "Ebeveyn Yatak Odası", "sahne": "2-e-yatak-odasi-360", "alan": "33 9 74.5 27.5" },
+        { "ad": "Giyinme Odası", "sahne": "3-gynme-odasi-360", "alan": "50.5 28 75 36.5" },
+        { "ad": "Yatak Odası", "sahne": "4-yatak-odasi-1-360", "alan": "44.5 54 74.5 68" },
+        { "ad": "Yatak Odası", "sahne": "5-yatak-odasi-2-360", "alan": "44.5 37.5 74.5 52" },
+        { "ad": "Ebeveyn Banyo", "sahne": "6-ebanyo-360", "alan": "4.5 16 30.5 24" },
+        { "ad": "Banyo", "sahne": "7-banyo-360", "alan": "4.5 30 30.5 38" },
+        { "ad": "Hol", "sahne": "8-hol-360", "alan": "31.5 28 43.5 69" }
+      ],
       "tur": "cc-3+1"
     }
   ]

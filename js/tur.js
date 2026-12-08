@@ -57,10 +57,10 @@
     const veri = window.APP_DATA;
     if (!veri || !veri.scenes || !veri.scenes.length || !window.Marzipano) return hata("Tur dosyaları okunamadı.", daireAdres);
 
-    kur(veri, klasor);
+    kur(veri, klasor, tip.plan_odalari);
   }
 
-  function kur(veri, klasor) {
+  function kur(veri, klasor, planOdalari) {
     const M = window.Marzipano;
     let viewer;
     try {
@@ -129,12 +129,21 @@
     };
     donBtn.addEventListener("click", () => { donsun = !donsun; donGuncelle(); });
 
-    let aktif = null;
+    const planKutu = $("#plan-kutu");
+    PlanOdalari.ekle(planKutu, (planOdalari || []).filter((o) => bul(o.sahne)), (id) => "#" + id);
+    planKutu.addEventListener("click", (e) => {
+      const oda = e.target.closest(".plan-oda");
+      if (!oda) return;
+      e.preventDefault();
+      gec(bul(oda.dataset.sahne));
+      if (window.matchMedia("(max-width: 760px)").matches) planAc(false);
+    });
+
     function gec(s) {
       viewer.stopMovement();
       s.gorus.setParameters(s.veri.initialViewParameters);
       s.sahne.switchTo({ transitionDuration: azHareket ? 0 : 700 });
-      aktif = s;
+      planKutu.querySelectorAll(".plan-oda").forEach((o) => o.classList.toggle("simdiki", o.dataset.sahne === s.veri.id));
       $("#t-oda").textContent = s.ad;
       liste.querySelectorAll("button").forEach((b) => {
         const bu = b.dataset.id === s.veri.id;

@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tur.css">
+  <link rel="stylesheet" href="css/plan.css">
 </head>
 <body>
   <div id="pano" aria-label="360 derece görüntü. Sürükleyerek etrafa bakın, ok tuşlarını da kullanabilirsiniz." role="application"></div>
@@ -50,7 +51,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <img id="plan-img" alt="">
+    <div class="plan-kutu" id="plan-kutu"><img id="plan-img" alt=""></div>
     <a id="plan-detay" class="t-plan-link" href="#">Mahal listesi ve m² bilgileri →</a>
   </aside>
 
@@ -64,6 +65,7 @@
   <div class="t-yukleniyor" id="yukleniyor"><span class="t-logo">EFSANE</span><span>360° tur yükleniyor…</span></div>
 
   <script src="js/vendor/marzipano.js"></script>
+  <script src="js/plan.js"></script>
   <script src="js/tur.js"></script>
 </body>
 </html>

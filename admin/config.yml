@@ -60,6 +60,16 @@ collections:
                       fields:
                         - { label: "Mahal adı", name: "ad", widget: string }
                         - { label: "Alan (m²)", name: "m2", widget: number, value_type: float, min: 0 }
+                    - label: "Plandaki tıklanabilir odalar (360° tur)"
+                      name: "plan_odalari"
+                      widget: list
+                      required: false
+                      summary: "{{fields.ad}} — {{fields.sahne}}"
+                      hint: "Plan görseli değişirse buradaki alanların da güncellenmesi gerekir."
+                      fields:
+                        - { label: "Oda adı", name: "ad", widget: string }
+                        - { label: "Tur sahnesi kimliği", name: "sahne", widget: string, hint: "Tur adresinde # işaretinden sonra görünen ad. Ör: 0-salon-360" }
+                        - { label: "Plandaki alan", name: "alan", widget: string, hint: "sol üst sağ alt (görselin yüzdesi). Ör: 10 12 40 38. L biçimli oda için ; ile ikinci alan yazın." }
                     - { label: "Net alan (m²)", name: "net", widget: number, value_type: float }
                     - { label: "Brüt alan (m²)", name: "brut", widget: number, value_type: float }
                     - { label: "Genel brüt alan (m²)", name: "genel_brut", widget: number, value_type: float }

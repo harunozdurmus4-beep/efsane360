@@ -1,0 +1,11 @@
+/* Daire planındaki tıklanabilir odalar */
+.plan-kutu { position: relative; line-height: 0; }
+.plan-kutu > img { display: block; width: 100%; height: auto; }
+.plan-oda { position: absolute; z-index: 1; display: grid; place-items: end center; border: 2px solid transparent; border-radius: 3px; text-decoration: none; cursor: pointer; line-height: 1.2; }
+.plan-oda span { position: absolute; left: 50%; bottom: 50%; transform: translate(-50%, -14px); z-index: 2; background: #151514; color: #fff; font: 700 11px/1.2 "Manrope", "Segoe UI", system-ui, sans-serif; letter-spacing: .06em; padding: 6px 9px; border-radius: 3px; white-space: nowrap; opacity: 0; pointer-events: none; }
+.plan-oda.vurgu, .plan-oda:focus-visible, .plan-oda.simdiki { background: rgba(154, 123, 92, .30); border-color: #9a7b5c; }
+.plan-oda:hover, .plan-oda:focus-visible { z-index: 3; }
+.plan-oda:hover span, .plan-oda:focus-visible span { opacity: 1; }
+.plan-oda:focus-visible { outline: 2px solid #151514; outline-offset: 1px; }
+/* dokunmatik ekranda tıklanabilir odalar belli olsun */
+@media (hover: none) { .plan-oda { border-color: rgba(154, 123, 92, .55); border-style: dashed; } .plan-oda:active { background: rgba(154, 123, 92, .35); } }

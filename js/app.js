@@ -32,6 +32,23 @@
   const turUrl = (b, t) => "tur.html?b=" + encodeURIComponent(b) + "&t=" + encodeURIComponent(t);
   const daireYazi = (d) => String(d || "").split(/[-,\s]+/).filter(Boolean).join(" · ");
 
+  const turVar = (tur) => !!(tur && tur.aktif && tur.klasor);
+  const odaVar = (t, tur) => turVar(tur) && (t.plan_odalari || []).length > 0;
+  const odaUrl = (b, t) => (sahne) => turUrl(b, t) + "#" + encodeURIComponent(sahne);
+
+  // Görseli, oranını koruyan bir kutuya alır ve odaları üzerine yerleştirir.
+  function odaliPlan(img, t, blokId) {
+    const kutu = document.createElement("div");
+    kutu.className = "plan-kutu";
+    img.replaceWith(kutu);
+    kutu.appendChild(img);
+    const oranla = () => { if (img.naturalHeight) kutu.style.setProperty("--oran", img.naturalWidth / img.naturalHeight); };
+    img.addEventListener("load", oranla);
+    oranla();
+    PlanOdalari.ekle(kutu, t.plan_odalari, odaUrl(blokId, t.id));
+    return kutu;
+  }
+
   async function verileriYukle() {
     const site = await json("content/site.json");
     const bloklar = await Promise.all(site.blok_sirasi.map((id) => json("content/bloklar/" + id + ".json")));
@@ -152,8 +169,11 @@
         govde = '<div class="tip-liste">' + tipler.map((t) => {
           const tur = turlar.find((x) => x.anahtar === t.tur);
           return '<article class="tip-kart" aria-labelledby="t-' + esc(t.id) + '">' +
-            '<a class="gorsel" href="' + daireUrl(b.id, t.id) + '" tabindex="-1" aria-hidden="true"><span class="rozet">' + esc(t.tip) + "</span>" +
-            '<img src="' + esc(t.daire_plani) + '" alt="" loading="lazy"></a>' +
+            (odaVar(t, tur)
+              ? '<div class="gorsel odali" data-tip="' + esc(t.id) + '"><a class="gorsel-link" href="' + daireUrl(b.id, t.id) + '" tabindex="-1" aria-hidden="true"></a><span class="rozet">' + esc(t.tip) + "</span>" +
+                '<img src="' + esc(t.daire_plani) + '" alt="' + esc(b.ad) + " " + esc(t.tip) + ' daire planı"><p class="oda-ipucu">Odaya dokunun, 360° turu o odada açın</p></div>'
+              : '<a class="gorsel" href="' + daireUrl(b.id, t.id) + '" tabindex="-1" aria-hidden="true"><span class="rozet">' + esc(t.tip) + "</span>" +
+                '<img src="' + esc(t.daire_plani) + '" alt="" loading="lazy"></a>') +
             '<div class="bilgi">' +
             '<div><p class="ust-baslik">Daire ' + esc(daireYazi(t.daireler)) + '</p><h2 id="t-' + esc(t.id) + '">' + esc(t.tip) + " Daire</h2></div>" +
             (t.kat_plani ? '<div class="kat-mini"><img src="' + esc(t.kat_plani) + '" alt="' + esc(b.ad) + " kat planında daire " + esc(t.daireler) + ' konumu" loading="lazy"><span>Kat planında dairenin konumu</span></div>' : "") +
@@ -181,6 +201,10 @@
         '<div class="alt-gezinti"><a class="ok-btn" href="index.html#yerlesim">' + IKON.sol + "Blok seçimine dön</a>" +
         (sonraki ? '<a class="ok-btn" href="' + blokUrl(sonraki.id) + '">Sonraki: ' + esc(sonraki.ad) + IKON.sag + "</a>" : "") + "</div>" +
         "</div>";
+
+      kok.querySelectorAll(".gorsel.odali").forEach((g) => {
+        odaliPlan($("img", g), tipler.find((t) => t.id === g.dataset.tip), b.id);
+      });
     } catch (e) { hata(kok, e); }
   }
 
@@ -216,7 +240,8 @@
         turButonu(tur, false, b.id, t.id) + "</header>" +
         '<div class="daire-izgara">' +
         '<section class="plan-cerceve" aria-label="Daire planı"><div class="plan-ust"><span>Daire planı</span><button class="ikon-btn" type="button" id="buyut">' + IKON.buyut + "<span>Tam ekran</span></button></div>" +
-        '<div class="plan-govde" id="plan-govde" role="button" tabindex="0" aria-label="Daire planını tam ekranda büyüt"><img src="' + esc(t.daire_plani) + '" alt="' + esc(baslik) + " " + esc(t.tip) + ' daire planı. Numaralar mahal listesiyle eşleşir."></div></section>' +
+        (odaVar(t, tur) ? '<p class="oda-ipucu">Gezmek istediğiniz odaya dokunun, 360° sanal tur o odada açılır.</p>' : "") +
+        '<div class="plan-govde" id="plan-govde"><img src="' + esc(t.daire_plani) + '" alt="' + esc(baslik) + " " + esc(t.tip) + ' daire planı. Numaralar mahal listesiyle eşleşir."></div></section>' +
         '<aside class="yan">' +
         '<section class="panel"><h2>Mahal listesi</h2><table class="mahal"><caption class="gizli">' + esc(baslik) + " mahal alanları</caption>" +
         '<thead class="gizli"><tr><td>No</td><th scope="col">Mahal</th><th scope="col">Alan</th></tr></thead><tbody>' + satirlar + "</tbody>" +
@@ -229,11 +254,12 @@
         (sonraki ? '<a class="ok-btn" href="' + daireUrl(b.id, sonraki.id) + '">Daire ' + esc(sonraki.daireler) + " (" + esc(sonraki.tip) + ")" + IKON.sag + "</a>" : '<a class="ok-btn" href="index.html#yerlesim">Blok seçimi' + IKON.sag + "</a>") +
         "</div></div>";
 
-      const ac = () => Goruntuleyici.ac(t.daire_plani, baslik + " · " + t.tip);
+      const odalar = odaVar(t, tur) ? t.plan_odalari : [];
+      const ac = () => Goruntuleyici.ac(t.daire_plani, baslik + " · " + t.tip, odalar, odaUrl(b.id, t.id));
       $("#buyut").addEventListener("click", ac);
       const pg = $("#plan-govde");
-      pg.addEventListener("click", ac);
-      pg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ac(); } });
+      odaliPlan($("img", pg), odalar.length ? t : {}, b.id);
+      pg.addEventListener("click", (e) => { if (!e.target.closest(".plan-oda")) ac(); });
       const ki = $("#kat-img");
       if (ki) {
         const kac = () => Goruntuleyici.ac(t.kat_plani, b.ad + " · Kat planı");
@@ -247,7 +273,8 @@
      TAM EKRAN GÖRÜNTÜLEYİCİ (yakınlaştır / kaydır / iki parmak)
      ========================================================= */
   const Goruntuleyici = (function () {
-    let kok, sahne, img, bas, onceOdak;
+    let kok, sahne, katman, img, bas, onceOdak;
+    let dokunulan = null; // sürüklemeden bırakılırsa açılacak oda
     let s = 1, x = 0, y = 0, enAz = 0.2;
     const parmak = new Map();
     let pinch = null, surukle = null;
@@ -258,11 +285,11 @@
       kok.setAttribute("role", "dialog");
       kok.setAttribute("aria-modal", "true");
       kok.setAttribute("aria-label", "Plan görüntüleyici");
-      kok.innerHTML = '<div class="sahne"><img alt=""></div><div class="baslik"></div>' +
+      kok.innerHTML = '<div class="sahne"><div class="katman"><img alt=""></div></div><div class="baslik"></div>' +
         '<div class="araclar"><button class="ikon-btn" data-k="arti" aria-label="Yakınlaştır">' + IKON.arti + '</button><button class="ikon-btn" data-k="eksi" aria-label="Uzaklaştır">' + IKON.eksi + '</button><button class="ikon-btn" data-k="sigdir" aria-label="Ekrana sığdır">' + IKON.sigdir + '</button><button class="ikon-btn" data-k="kapat" aria-label="Kapat (Esc)">' + IKON.kapat + "</button></div>" +
         '<div class="ipucu">Yakınlaştırmak için kaydırın veya iki parmakla açın · Esc ile kapatın</div>';
       document.body.appendChild(kok);
-      sahne = $(".sahne", kok); img = $("img", kok); bas = $(".baslik", kok);
+      sahne = $(".sahne", kok); katman = $(".katman", kok); img = $("img", kok); bas = $(".baslik", kok);
       kok.addEventListener("click", (e) => {
         const k = e.target.closest("[data-k]");
         if (!k) return;
@@ -272,9 +299,12 @@
         if (k.dataset.k === "sigdir") sigdir();
         if (k.dataset.k === "kapat") kapat();
       });
-      sahne.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.offsetX, e.offsetY); }, { passive: false });
-      sahne.addEventListener("dblclick", (e) => zoom(2, e.offsetX, e.offsetY));
+      const nokta = (e) => { const r = sahne.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      sahne.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, ...nokta(e)); }, { passive: false });
+      sahne.addEventListener("dblclick", (e) => zoom(2, ...nokta(e)));
       sahne.addEventListener("pointerdown", (e) => {
+        const oda = e.target.closest(".plan-oda");
+        dokunulan = !parmak.size && oda && e.button === 0 ? { href: oda.href, x: e.clientX, y: e.clientY } : null;
         sahne.setPointerCapture(e.pointerId);
         parmak.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (parmak.size === 1) { surukle = { x: e.clientX - x, y: e.clientY - y }; sahne.classList.add("surukle"); }
@@ -282,6 +312,7 @@
       });
       sahne.addEventListener("pointermove", (e) => {
         if (!parmak.has(e.pointerId)) return;
+        if (dokunulan && Math.hypot(e.clientX - dokunulan.x, e.clientY - dokunulan.y) > 8) dokunulan = null;
         parmak.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (parmak.size === 2 && pinch) {
           const [a, b] = [...parmak.values()];
@@ -292,7 +323,10 @@
         } else if (surukle) { x = e.clientX - surukle.x; y = e.clientY - surukle.y; uygula(); }
       });
       const birak = (e) => { parmak.delete(e.pointerId); if (parmak.size < 2) pinch = null; if (!parmak.size) { surukle = null; sahne.classList.remove("surukle"); } };
-      sahne.addEventListener("pointerup", birak);
+      sahne.addEventListener("pointerup", (e) => {
+        birak(e);
+        if (dokunulan) { const hedef = dokunulan.href; dokunulan = null; location.href = hedef; }
+      });
       sahne.addEventListener("pointercancel", birak);
       kok.addEventListener("keydown", (e) => {
         const r = sahne.getBoundingClientRect();
@@ -305,7 +339,7 @@
           if (e.key === "ArrowUp") y += adim; if (e.key === "ArrowDown") y -= adim;
           uygula(); e.preventDefault();
         } else if (e.key === "Tab") { // odağı görüntüleyicide tut
-          const btn = [...kok.querySelectorAll("button")];
+          const btn = [...kok.querySelectorAll('button, .plan-oda:not([tabindex="-1"])')];
           const i = btn.indexOf(document.activeElement);
           e.preventDefault();
           btn[(i + (e.shiftKey ? -1 : 1) + btn.length) % btn.length].focus();
@@ -313,7 +347,7 @@
       });
       window.addEventListener("resize", () => { if (kok.classList.contains("acik")) sigdir(); });
     }
-    function uygula() { img.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; }
+    function uygula() { katman.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; }
     function zoom(k, cx, cy) {
       const yeni = Math.min(Math.max(s * k, enAz), 8);
       k = yeni / s; x = cx - (cx - x) * k; y = cy - (cy - y) * k; s = yeni; uygula();
@@ -325,16 +359,19 @@
       enAz = s * 0.5;
       x = (r.width - w * s) / 2; y = (r.height - h * s) / 2 + 20; uygula();
     }
-    function ac(src, baslik) {
+    function ac(src, baslik, odalar, adres) {
       if (!kok) kur();
       onceOdak = document.activeElement;
       bas.textContent = baslik;
       img.alt = baslik;
       kok.classList.add("acik");
       document.body.style.overflow = "hidden";
-      img.onload = sigdir;
+      katman.querySelectorAll(".plan-oda").forEach((o) => o.remove());
+      if (odalar) PlanOdalari.ekle(katman, odalar, adres);
+      const yerlestir = () => { katman.style.width = img.naturalWidth + "px"; katman.style.height = img.naturalHeight + "px"; sigdir(); };
+      img.onload = yerlestir;
       img.src = src;
-      if (img.complete) sigdir();
+      if (img.complete && img.naturalWidth) yerlestir();
       $('[data-k="kapat"]', kok).focus();
     }
     function kapat() {

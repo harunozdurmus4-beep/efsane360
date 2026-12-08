@@ -208,7 +208,16 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.4vw, 
 .plan-cerceve { background: var(--kagit); border: 1px solid var(--cizgi); border-radius: var(--radius); }
 .plan-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--cizgi); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gri); }
 .plan-govde { display: grid; place-items: center; padding: clamp(14px, 3vw, 32px); cursor: zoom-in; background: #f1efeb; }
-.plan-govde img { width: 100%; max-width: 680px; max-height: 78vh; height: auto; object-fit: contain; }
+.plan-govde .plan-kutu { width: min(100%, 680px, calc(78vh * var(--oran, 1))); }
+.oda-ipucu { margin: 0; padding: 12px 18px; font-size: 13px; color: var(--gri); line-height: 1.4; }
+.tip-kart .gorsel.odali { align-content: center; gap: 12px; }
+.tip-kart .gorsel.odali .plan-kutu { width: min(100%, calc(420px * var(--oran, 1))); }
+.tip-kart .gorsel.odali .plan-kutu > img { max-height: none; width: 100%; }
+.tip-kart .gorsel.odali .gorsel-link { position: absolute; inset: 0; }
+.tip-kart .gorsel.odali .plan-kutu > img { pointer-events: none; }
+.tip-kart .gorsel.odali .plan-oda { pointer-events: auto; }
+.tip-kart .gorsel.odali .plan-kutu { pointer-events: none; position: relative; }
+.tip-kart .gorsel.odali .oda-ipucu { padding: 0; text-align: center; pointer-events: none; }
 .ikon-btn { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--cizgi); background: #fff; border-radius: var(--radius); cursor: pointer; color: var(--siyah); font: 600 12px var(--sans); letter-spacing: .08em; gap: 6px; grid-auto-flow: column; }
 .ikon-btn:hover { border-color: var(--siyah); }
 .ikon-btn svg { width: 18px; height: 18px; }
@@ -244,7 +253,9 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.4vw, 
 .goruntuleyici.acik { display: block; }
 .goruntuleyici .sahne { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
 .goruntuleyici .sahne.surukle { cursor: grabbing; }
-.goruntuleyici img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; }
+.goruntuleyici .katman { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; }
+.goruntuleyici .katman img { display: block; width: 100%; height: 100%; max-width: none; -webkit-user-drag: none; }
+.goruntuleyici .katman .plan-oda span { display: none; }
 .goruntuleyici .araclar { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 2; }
 .goruntuleyici .baslik { position: absolute; top: 14px; left: 18px; z-index: 2; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; background: #fff; padding: 12px 14px; border: 1px solid var(--cizgi); max-width: 50vw; }
 .goruntuleyici .ipucu { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--gri); background: #fff; padding: 8px 14px; border: 1px solid var(--cizgi); white-space: nowrap; }

@@ -68,6 +68,12 @@ Belirli bir odaya doğrudan link verilebilir: `tur.html?b=a&t=1-4-7#2-e-yatak-od
 Her eşleşme hem ZIP adına hem de turun kendi içindeki başlığa ("EFSANE A BLOK 3+1 DAİRE 1-4-7" vb.) göre yapıldı.
 Eski tur adresleri `content/tours.json` içinde yedek olarak duruyor ama kullanılmıyor.
 
+### Plandaki odaya tıklayınca tura girme
+Blok sayfasında, daire sayfasında, tam ekran planda ve tur içindeki plan penceresinde odaya dokununca tur o odada açılır.
+Alanlar `content/bloklar/<blok>.json` içindeki `"plan_odalari"` listesindedir:
+`{ "ad": "Salon", "sahne": "0-salon-360", "alan": "10 12 40 38" }` — `alan`, görselin yüzdesi olarak **sol üst sağ alt** kenarlardır.
+Daire planı görselini veya turu değiştirirseniz bu listeyi de güncelleyin. Balkonların 360° görüntüsü olmadığı için tıklanmaz.
+
 ### Yeni tur eklemek / turu değiştirmek
 1. Marzipano Tool'dan turu ZIP olarak dışa aktarın.
 2. ZIP'i açın. `app-files` içindeki **data.js** dosyasını ve **tiles** klasörünü `turlar/<blok>-<daireler>/` klasörüne kopyalayın (ör. `turlar/d-1-4-5-8-9-12/`). Turu değiştiriyorsanız eski klasörün içeriğini silip yenisini koyun.
