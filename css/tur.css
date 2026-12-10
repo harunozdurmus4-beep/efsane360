@@ -78,7 +78,7 @@ button { font: inherit; color: inherit; }
 .t-zoom { position: absolute; z-index: 4; right: var(--bosluk); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; gap: 8px; }
 
 /* ---------- geçiş noktaları ---------- */
-.gecis { position: relative; cursor: pointer; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 8px; border: 0; background: none; padding: 0; }
+.gecis { position: relative; cursor: pointer; transform: translate(-50%, -27px); width: max-content; display: grid; justify-items: center; gap: 8px; border: 0; background: none; padding: 0; }
 .gecis .halka {
   position: relative; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(255, 255, 255, .92); border: 2px solid #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, .28);
@@ -94,7 +94,7 @@ button { font: inherit; color: inherit; }
   .gecis .halka::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; animation: nabiz 2.4s ease-out infinite; }
   @keyframes nabiz { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
 }
-.bilgi-nokta { transform: translate(-50%, -50%); background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 3px; padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.bilgi-nokta { width: max-content; transform: translate(-50%, -50%); background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 3px; padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
 .bilgi-nokta small { display: block; font-weight: 500; color: var(--gri); letter-spacing: .06em; }
 
 /* ---------- ipucu ve yükleme ---------- */
@@ -130,5 +130,6 @@ button { font: inherit; color: inherit; }
   .t-zoom { bottom: 86px; }
   .t-ipucu { bottom: 90px; font-size: 12px; white-space: normal; width: max-content; max-width: calc(100% - 100px); text-align: center; }
   .t-plan { top: auto; bottom: 74px; left: 0; right: 0; width: auto; max-height: 62%; border-radius: 0; border-width: 1px 0; }
+  .gecis { transform: translate(-50%, -24px); }
   .gecis .halka { width: 48px; height: 48px; }
 }

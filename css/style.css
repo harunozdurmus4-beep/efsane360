@@ -267,3 +267,12 @@ footer.site-alt .yasal { font-size: 10.5px; letter-spacing: .12em; }
 
 .yukleniyor { padding: 80px 0; text-align: center; color: var(--gri); }
 .hata { padding: 60px 24px; text-align: center; }
+
+/* Ç harfinin kuyruğu satırın altına taşar; bütün blok harflerinde ona yer bırakılır. */
+.blok-kart .harf { padding-bottom: .24em; }
+.blok-bas .dev-harf { padding-bottom: .22em; }
+
+/* Kat planındaki konum görselleri daha büyük gösterilir. */
+.tip-kart .kat-mini img { width: 150px; }
+.kat-panel img { max-width: 100%; }
+@media (max-width: 420px) { .tip-kart .kat-mini img { width: 120px; } }

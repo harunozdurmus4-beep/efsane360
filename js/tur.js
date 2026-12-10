@@ -129,6 +129,14 @@
       siradaki();
     }
 
+    // Marzipano verdiğimiz öğenin "transform" değerini kendisi yazar; ortalama kaybolmasın diye
+    // nokta bir sarmalayıcı içine konur.
+    function noktaKoy(s, el, h) {
+      const sarici = document.createElement("div");
+      sarici.appendChild(el);
+      s.sahne.hotspotContainer().createHotspot(sarici, { yaw: h.yaw, pitch: h.pitch });
+    }
+
     // geçiş noktaları ve bilgi etiketleri
     function noktalariEkle(s) {
       (s.veri.linkHotspots || []).forEach((h) => {
@@ -142,7 +150,7 @@
         el.querySelector(".ad").textContent = hedef.ad;
         el.addEventListener("click", () => gec(hedef));
         ["touchstart", "touchmove", "touchend", "wheel", "mousedown", "pointerdown"].forEach((ev) => el.addEventListener(ev, (e) => e.stopPropagation()));
-        s.sahne.hotspotContainer().createHotspot(el, { yaw: h.yaw, pitch: h.pitch });
+        noktaKoy(s, el, h);
       });
       (s.veri.infoHotspots || []).forEach((h) => {
         const el = document.createElement("div");
@@ -150,7 +158,7 @@
         const t = metin(h.title), x = metin(h.text);
         el.textContent = t;
         if (x) { const k = document.createElement("small"); k.textContent = x; el.appendChild(k); }
-        s.sahne.hotspotContainer().createHotspot(el, { yaw: h.yaw, pitch: h.pitch });
+        noktaKoy(s, el, h);
       });
     }
 
