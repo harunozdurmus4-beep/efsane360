@@ -7,7 +7,7 @@
   --kagit: #fbfaf8;
   --tas: #e6e2db;
   --cizgi: #d6d1c8;
-  --gri: #7b7771;
+  --gri: #625e58;
   --antrasit: #262625;
   --siyah: #151514;
   --mese: #9a7b5c;          /* plan görsellerindeki ahşap tonu */
@@ -27,6 +27,9 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-weight: 500;
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;

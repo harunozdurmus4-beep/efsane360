@@ -69,9 +69,16 @@
       return hata("Tarayıcınız 360° görüntülemeyi desteklemiyor. Lütfen güncel bir tarayıcı kullanın.", $("#geri").href);
     }
 
-    // Zayıf cihazda ya da yavaş bağlantıda en büyük (2048 px) katman indirilmez; tur takılmadan döner.
-    const ag = navigator.connection || {};
-    const hafif = ag.saveData || /(^|-)(2g|3g)$/.test(ag.effectiveType || "") || (navigator.deviceMemory || 8) <= 2;
+    // Hız için varsayılan olarak 1024 px katmana kadar yüklenir (2048 px'e göre yaklaşık 4 kat az veri).
+    // "HD" düğmesi en yüksek kaliteyi açar; seçim tarayıcıda hatırlanır.
+    let hd = false;
+    try { hd = localStorage.getItem("efsane-hd") === "1"; } catch (e) { /* önemli değil */ }
+    const hdBtn = $("#hd-btn");
+    hdBtn.setAttribute("aria-pressed", String(hd));
+    hdBtn.addEventListener("click", () => {
+      try { localStorage.setItem("efsane-hd", hd ? "0" : "1"); } catch (e) { return; }
+      location.reload();
+    });
 
     // Odalar tek tek, ilk girildiğinde hazırlanır (hepsi birden hazırlanınca açılışta donuyordu).
     const sahneler = veri.scenes.map((d) => ({ veri: d, sahne: null, gorus: null, ad: odaAdi(d.name) }));
@@ -80,30 +87,46 @@
     function hazirla(s) {
       if (s.sahne) return;
       const d = s.veri;
-      const katmanlar = hafif && d.levels.length > 3 ? d.levels.slice(0, -1) : d.levels;
+      const katmanlar = !hd && d.levels.length > 3 ? d.levels.slice(0, -1) : d.levels;
       const yuz = katmanlar[katmanlar.length - 1].size;
       const kaynak = M.ImageUrlSource.fromString(klasor + "/tiles/" + d.id + "/{z}/{f}/{y}/{x}.jpg", { cubeMapPreviewUrl: klasor + "/tiles/" + d.id + "/preview.jpg" });
       const geometri = new M.CubeGeometry(katmanlar);
-      const sinir = M.RectilinearView.limit.traditional(yuz, 100 * Math.PI / 180, 120 * Math.PI / 180);
+      const sinir = M.RectilinearView.limit.traditional(hd ? yuz : yuz * 1.6, 100 * Math.PI / 180, 120 * Math.PI / 180);
       const gorus = new M.RectilinearView(d.initialViewParameters, sinir);
       s.gorus = gorus;
       s.sahne = viewer.createScene({ source: kaynak, geometry: geometri, view: gorus, pinFirstLevel: true });
       noktalariEkle(s);
     }
 
-    // Komşu odaların küçük görüntüleri önceden indirilir; oka basınca oda hemen açılır.
+    // Komşu odaların görüntüleri arka planda, azar azar indirilir; oka basınca oda hemen net açılır.
     const indirilen = new Set();
+    let kuyruk = [], suren = 0;
+    function siradaki() {
+      while (suren < 3 && kuyruk.length) {
+        const adres = kuyruk.shift();
+        if (indirilen.has(adres)) continue;
+        indirilen.add(adres);
+        suren++;
+        const r = new Image();
+        r.crossOrigin = "anonymous";
+        r.onload = r.onerror = () => { suren--; siradaki(); };
+        r.src = adres;
+      }
+    }
     function onYukle(s) {
-      (s.veri.linkHotspots || []).forEach((h) => {
-        if (!bul(h.target) || indirilen.has(h.target)) return;
-        indirilen.add(h.target);
-        const kok = klasor + "/tiles/" + h.target + "/";
-        ["preview.jpg"].concat(["b", "d", "f", "l", "r", "u"].map((y) => "1/" + y + "/0/0.jpg")).forEach((yol) => {
-          const r = new Image();
-          r.crossOrigin = "anonymous";
-          r.src = kok + yol;
-        });
+      const ag = navigator.connection || {};
+      if (ag.saveData || /2g$/.test(ag.effectiveType || "")) return;
+      const komsular = (s.veri.linkHotspots || []).map((h) => h.target).filter(bul);
+      const yuzler = ["f", "r", "l", "b", "u", "d"];
+      const kucuk = [], net = [];
+      komsular.forEach((id) => {
+        const kok = klasor + "/tiles/" + id + "/";
+        kucuk.push(kok + "preview.jpg");
+        yuzler.forEach((y) => kucuk.push(kok + "1/" + y + "/0/0.jpg"));
+        yuzler.slice(0, 4).forEach((y) => ["0/0", "0/1", "1/0", "1/1"].forEach((p) => net.push(kok + "2/" + y + "/" + p + ".jpg")));
       });
+      kuyruk = kucuk.concat(net);
+      siradaki();
     }
 
     // geçiş noktaları ve bilgi etiketleri
@@ -147,7 +170,7 @@
     // otomatik döndürme
     const donme = M.autorotate({ yawSpeed: 0.03, targetPitch: 0, targetFov: Math.PI / 2 });
     const azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let donsun = veri.settings ? veri.settings.autorotateEnabled !== false && !azHareket : !azHareket;
+    let donsun = false; // sürekli dönme yeni parça indirtip takılma yapıyor; "Döndür" ile açılır
     const donBtn = $("#don-btn");
     const donGuncelle = () => {
       donBtn.setAttribute("aria-pressed", String(donsun));
@@ -173,7 +196,8 @@
       s.gorus.setParameters(s.veri.initialViewParameters);
       s.sahne.switchTo({ transitionDuration: azHareket ? 0 : 400 });
       clearTimeout(onYukleZamani);
-      onYukleZamani = setTimeout(() => onYukle(s), 800);
+      kuyruk = []; // önce bulunulan oda yüklensin
+      onYukleZamani = setTimeout(() => onYukle(s), 1500);
       planKutu.querySelectorAll(".plan-oda").forEach((o) => o.classList.toggle("simdiki", o.dataset.sahne === s.veri.id));
       $("#t-oda").textContent = s.ad;
       liste.querySelectorAll("button").forEach((b) => {
@@ -212,7 +236,7 @@
     // başlangıç: adresteki oda (#oda-kimligi) ya da ilk oda
     const ilk = bul(decodeURIComponent(location.hash.slice(1))) || sahneler[0];
     gec(ilk);
-    setTimeout(() => yukleniyor.classList.add("bitti"), 600);
+    setTimeout(() => yukleniyor.classList.add("bitti"), 150);
     const ipucu = $("#ipucu");
     const ipucuGizle = () => ipucu.classList.add("gizle");
     setTimeout(ipucuGizle, 6000);
