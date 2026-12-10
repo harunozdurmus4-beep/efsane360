@@ -32,10 +32,8 @@ body {
   line-height: 1.6;
   color: var(--antrasit);
   background-color: var(--kirik-beyaz);
-  /* hafif mermer damarı: kod ile üretilmiş doku, ek dosya gerekmez */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.009' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.43 0 0 0 0 0.40 0 0 0 -2.2 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='0.16'/%3E%3C/svg%3E");
-  background-attachment: fixed;
+  /* Not: SVG filtreli ve sabit (fixed) arka plan sayfayı kastırdığı için kullanılmıyor. */
+  background-image: linear-gradient(165deg, #f7f5f2 0%, #f2efea 45%, #f6f4f0 100%);
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -50,8 +48,7 @@ a { color: inherit; }
 /* ---------- Üst menü ---------- */
 .ust {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(251, 250, 248, .92);
-  backdrop-filter: blur(8px);
+  background: rgba(251, 250, 248, .98);
   border-bottom: 1px solid var(--cizgi);
 }
 .ust .kap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }

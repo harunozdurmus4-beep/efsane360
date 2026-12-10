@@ -64,23 +64,50 @@
     const M = window.Marzipano;
     let viewer;
     try {
-      viewer = new M.Viewer($("#pano"), { controls: { mouseViewMode: (veri.settings && veri.settings.mouseViewMode) || "drag" } });
+      viewer = new M.Viewer($("#pano"), { stage: { progressive: true }, controls: { mouseViewMode: (veri.settings && veri.settings.mouseViewMode) || "drag" } });
     } catch (e) {
       return hata("Tarayıcınız 360° görüntülemeyi desteklemiyor. Lütfen güncel bir tarayıcı kullanın.", $("#geri").href);
     }
 
-    const sahneler = veri.scenes.map((d) => {
-      const kaynak = M.ImageUrlSource.fromString(klasor + "/tiles/" + d.id + "/{z}/{f}/{y}/{x}.jpg", { cubeMapPreviewUrl: klasor + "/tiles/" + d.id + "/preview.jpg" });
-      const geometri = new M.CubeGeometry(d.levels);
-      const sinir = M.RectilinearView.limit.traditional(d.faceSize, 100 * Math.PI / 180, 120 * Math.PI / 180);
-      const gorus = new M.RectilinearView(d.initialViewParameters, sinir);
-      const sahne = viewer.createScene({ source: kaynak, geometry: geometri, view: gorus, pinFirstLevel: true });
-      return { veri: d, sahne, gorus, ad: odaAdi(d.name) };
-    });
+    // Zayıf cihazda ya da yavaş bağlantıda en büyük (2048 px) katman indirilmez; tur takılmadan döner.
+    const ag = navigator.connection || {};
+    const hafif = ag.saveData || /(^|-)(2g|3g)$/.test(ag.effectiveType || "") || (navigator.deviceMemory || 8) <= 2;
+
+    // Odalar tek tek, ilk girildiğinde hazırlanır (hepsi birden hazırlanınca açılışta donuyordu).
+    const sahneler = veri.scenes.map((d) => ({ veri: d, sahne: null, gorus: null, ad: odaAdi(d.name) }));
     const bul = (id) => sahneler.find((s) => s.veri.id === id);
 
+    function hazirla(s) {
+      if (s.sahne) return;
+      const d = s.veri;
+      const katmanlar = hafif && d.levels.length > 3 ? d.levels.slice(0, -1) : d.levels;
+      const yuz = katmanlar[katmanlar.length - 1].size;
+      const kaynak = M.ImageUrlSource.fromString(klasor + "/tiles/" + d.id + "/{z}/{f}/{y}/{x}.jpg", { cubeMapPreviewUrl: klasor + "/tiles/" + d.id + "/preview.jpg" });
+      const geometri = new M.CubeGeometry(katmanlar);
+      const sinir = M.RectilinearView.limit.traditional(yuz, 100 * Math.PI / 180, 120 * Math.PI / 180);
+      const gorus = new M.RectilinearView(d.initialViewParameters, sinir);
+      s.gorus = gorus;
+      s.sahne = viewer.createScene({ source: kaynak, geometry: geometri, view: gorus, pinFirstLevel: true });
+      noktalariEkle(s);
+    }
+
+    // Komşu odaların küçük görüntüleri önceden indirilir; oka basınca oda hemen açılır.
+    const indirilen = new Set();
+    function onYukle(s) {
+      (s.veri.linkHotspots || []).forEach((h) => {
+        if (!bul(h.target) || indirilen.has(h.target)) return;
+        indirilen.add(h.target);
+        const kok = klasor + "/tiles/" + h.target + "/";
+        ["preview.jpg"].concat(["b", "d", "f", "l", "r", "u"].map((y) => "1/" + y + "/0/0.jpg")).forEach((yol) => {
+          const r = new Image();
+          r.crossOrigin = "anonymous";
+          r.src = kok + yol;
+        });
+      });
+    }
+
     // geçiş noktaları ve bilgi etiketleri
-    sahneler.forEach((s) => {
+    function noktalariEkle(s) {
       (s.veri.linkHotspots || []).forEach((h) => {
         const hedef = bul(h.target);
         if (!hedef) return;
@@ -102,7 +129,7 @@
         if (x) { const k = document.createElement("small"); k.textContent = x; el.appendChild(k); }
         s.sahne.hotspotContainer().createHotspot(el, { yaw: h.yaw, pitch: h.pitch });
       });
-    });
+    }
 
     // oda listesi
     const liste = $("#odalar");
@@ -139,10 +166,14 @@
       if (window.matchMedia("(max-width: 760px)").matches) planAc(false);
     });
 
+    let onYukleZamani;
     function gec(s) {
       viewer.stopMovement();
+      hazirla(s);
       s.gorus.setParameters(s.veri.initialViewParameters);
-      s.sahne.switchTo({ transitionDuration: azHareket ? 0 : 700 });
+      s.sahne.switchTo({ transitionDuration: azHareket ? 0 : 400 });
+      clearTimeout(onYukleZamani);
+      onYukleZamani = setTimeout(() => onYukle(s), 800);
       planKutu.querySelectorAll(".plan-oda").forEach((o) => o.classList.toggle("simdiki", o.dataset.sahne === s.veri.id));
       $("#t-oda").textContent = s.ad;
       liste.querySelectorAll("button").forEach((b) => {

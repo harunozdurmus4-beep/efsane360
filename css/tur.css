@@ -1,6 +1,6 @@
 /* EFSANE 360 — sanal tur görüntüleyici */
 :root {
-  --kagit: rgba(251, 250, 248, .94);
+  --kagit: rgba(251, 250, 248, .97);
   --cizgi: rgba(21, 21, 20, .12);
   --gri: #6f6b65;
   --siyah: #151514;
@@ -22,7 +22,7 @@ button { font: inherit; color: inherit; }
   position: absolute; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; align-items: center; gap: 14px;
   padding: max(12px, env(safe-area-inset-top)) var(--bosluk) 12px;
-  background: var(--kagit); border-bottom: 1px solid var(--cizgi); backdrop-filter: blur(10px);
+  background: var(--kagit); border-bottom: 1px solid var(--cizgi);
 }
 .t-geri {
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px;
@@ -49,7 +49,7 @@ button { font: inherit; color: inherit; }
 /* ---------- oda listesi ---------- */
 .t-odalar {
   position: absolute; z-index: 4; left: var(--bosluk); top: 92px; width: 230px; max-height: calc(100% - 120px); overflow: auto;
-  background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 4px; padding: 14px 10px; backdrop-filter: blur(10px);
+  background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 4px; padding: 14px 10px;
 }
 .t-odalar-bas { margin: 0 8px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gri); }
 .t-odalar ul { list-style: none; margin: 0; padding: 0; }
@@ -66,7 +66,7 @@ button { font: inherit; color: inherit; }
 /* ---------- plan kartı ---------- */
 .t-plan {
   position: absolute; z-index: 4; right: var(--bosluk); top: 92px; width: min(340px, calc(100% - 28px)); max-height: calc(100% - 180px); overflow: auto;
-  background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 4px; padding: 12px; backdrop-filter: blur(10px);
+  background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 4px; padding: 12px;
 }
 .t-plan-ust { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gri); }
 .t-kapat { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
@@ -80,7 +80,7 @@ button { font: inherit; color: inherit; }
 /* ---------- geçiş noktaları ---------- */
 .gecis { position: relative; cursor: pointer; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 8px; border: 0; background: none; padding: 0; }
 .gecis .halka {
-  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  position: relative; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(255, 255, 255, .92); border: 2px solid #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, .28);
   transition: transform .2s, box-shadow .2s;
 }
@@ -91,8 +91,8 @@ button { font: inherit; color: inherit; }
 }
 .gecis:hover .halka, .gecis:focus-visible .halka { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(255, 255, 255, .32); }
 @media (prefers-reduced-motion: no-preference) {
-  .gecis .halka { animation: nabiz 2.4s ease-out infinite; }
-  @keyframes nabiz { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 70% { box-shadow: 0 0 0 16px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+  .gecis .halka::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; animation: nabiz 2.4s ease-out infinite; }
+  @keyframes nabiz { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
 }
 .bilgi-nokta { transform: translate(-50%, -50%); background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 3px; padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
 .bilgi-nokta small { display: block; font-weight: 500; color: var(--gri); letter-spacing: .06em; }

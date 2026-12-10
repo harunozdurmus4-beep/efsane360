@@ -50,9 +50,11 @@
   }
 
   async function verileriYukle() {
+    const turIstegi = json("content/tours.json");
     const site = await json("content/site.json");
-    const bloklar = await Promise.all(site.blok_sirasi.map((id) => json("content/bloklar/" + id + ".json")));
-    const turlar = (await json("content/tours.json")).turlar || [];
+    const [bloklar, turVerisi] = await Promise.all([
+      Promise.all(site.blok_sirasi.map((id) => json("content/bloklar/" + id + ".json"))), turIstegi]);
+    const turlar = turVerisi.turlar || [];
     return { site, bloklar, turlar };
   }
 
