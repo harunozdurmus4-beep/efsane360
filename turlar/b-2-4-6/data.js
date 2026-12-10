@@ -435,6 +435,12 @@ var APP_DATA = {
           "pitch": -0.025420900644167688,
           "rotation": 0,
           "target": "6-hol-3601"
+        },
+        {
+          "yaw": -2.1,
+          "pitch": 0.08,
+          "rotation": 0,
+          "target": "10-banyo-360"
         }
       ],
       "infoHotspots": []
@@ -505,7 +511,14 @@ var APP_DATA = {
         "yaw": 0,
         "fov": 1.5707963267948966
       },
-      "linkHotspots": [],
+      "linkHotspots": [
+        {
+          "yaw": -1.23,
+          "pitch": 0.08,
+          "rotation": 0,
+          "target": "8-hol-3603"
+        }
+      ],
       "infoHotspots": []
     },
     {

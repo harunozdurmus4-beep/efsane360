@@ -52,7 +52,7 @@ EFSANE360/
 ## 2. 360° turlar
 
 Turlar artık **sitenin içinde** çalışır. Müşteri daire sayfasındaki "360° Sanal Tur" butonuna basınca aynı sitede tam ekran bir görüntüleyici açılır:
-oda listesi, odalar arası geçiş okları, daire planı paneli, otomatik döndürme, yakınlaştırma, tam ekran ve "Daire …" geri butonu.
+odalar arası geçiş okları, daire planı paneli, otomatik döndürme, yakınlaştırma, tam ekran ve "Daire …" geri butonu.
 Belirli bir odaya doğrudan link verilebilir: `tur.html?b=a&t=1-4-7#2-e-yatak-odasi-360`
 
 | Blok | Daireler | Tip | Site içi klasör | Kaynak ZIP | Oda sayısı |

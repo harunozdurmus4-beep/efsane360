@@ -46,23 +46,6 @@ button { font: inherit; color: inherit; }
 .t-btn svg { width: 18px; height: 18px; flex: none; }
 .t-btn.kare { padding: 0; width: 44px; }
 
-/* ---------- oda listesi ---------- */
-.t-odalar {
-  position: absolute; z-index: 4; left: var(--bosluk); top: 92px; width: 230px; max-height: calc(100% - 120px); overflow: auto;
-  background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 4px; padding: 14px 10px;
-}
-.t-odalar-bas { margin: 0 8px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gri); }
-.t-odalar ul { list-style: none; margin: 0; padding: 0; }
-.t-odalar button {
-  width: 100%; min-height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 10px;
-  background: none; border: 0; border-radius: 3px; cursor: pointer; text-align: left;
-  font-size: 13px; font-weight: 600; letter-spacing: .06em;
-}
-.t-odalar button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--gri); flex: none; }
-.t-odalar button:hover { background: rgba(21, 21, 20, .06); }
-.t-odalar button[aria-current="true"] { background: var(--siyah); color: #fff; }
-.t-odalar button[aria-current="true"]::before { background: #fff; border-color: #fff; }
-
 /* ---------- plan kartı ---------- */
 .t-plan {
   position: absolute; z-index: 4; right: var(--bosluk); top: 92px; width: min(340px, calc(100% - 28px)); max-height: calc(100% - 180px); overflow: auto;
@@ -94,8 +77,6 @@ button { font: inherit; color: inherit; }
   .gecis .halka::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; animation: nabiz 2.4s ease-out infinite; }
   @keyframes nabiz { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
 }
-.bilgi-nokta { width: max-content; transform: translate(-50%, -50%); background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 3px; padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-.bilgi-nokta small { display: block; font-weight: 500; color: var(--gri); letter-spacing: .06em; }
 
 /* ---------- ipucu ve yükleme ---------- */
 .t-ipucu {
@@ -119,17 +100,9 @@ button { font: inherit; color: inherit; }
   .t-araclar { width: 100%; order: 2; }
   .t-araclar .t-btn { flex: 1; }
   #tam-btn span, #don-btn span { display: none; }
-  .t-odalar {
-    top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: none; border-radius: 0; border-width: 1px 0 0;
-    padding: 10px var(--bosluk) max(10px, env(safe-area-inset-bottom)); overflow-x: auto; overflow-y: hidden;
-  }
-  .t-odalar-bas { display: none; }
-  .t-odalar ul { display: flex; gap: 6px; width: max-content; }
-  .t-odalar button { width: auto; white-space: nowrap; border: 1px solid var(--cizgi); background: #fff; padding: 0 14px; }
-  .t-odalar button::before { display: none; }
-  .t-zoom { bottom: 86px; }
-  .t-ipucu { bottom: 90px; font-size: 12px; white-space: normal; width: max-content; max-width: calc(100% - 100px); text-align: center; }
-  .t-plan { top: auto; bottom: 74px; left: 0; right: 0; width: auto; max-height: 62%; border-radius: 0; border-width: 1px 0; }
+  .t-zoom { bottom: max(16px, env(safe-area-inset-bottom)); }
+  .t-ipucu { bottom: 22px; font-size: 12px; white-space: normal; width: max-content; max-width: calc(100% - 100px); text-align: center; }
+  .t-plan { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 62%; border-radius: 0; border-width: 1px 0; }
   .gecis { transform: translate(-50%, -24px); }
   .gecis .halka { width: 48px; height: 48px; }
 }

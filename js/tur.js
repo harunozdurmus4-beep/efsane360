@@ -137,7 +137,7 @@
       s.sahne.hotspotContainer().createHotspot(sarici, { yaw: h.yaw, pitch: h.pitch });
     }
 
-    // geçiş noktaları ve bilgi etiketleri
+    // geçiş noktaları (turdaki bilgi etiketleri kalabalık yaptığı için gösterilmez)
     function noktalariEkle(s) {
       (s.veri.linkHotspots || []).forEach((h) => {
         const hedef = bul(h.target);
@@ -152,28 +152,7 @@
         ["touchstart", "touchmove", "touchend", "wheel", "mousedown", "pointerdown"].forEach((ev) => el.addEventListener(ev, (e) => e.stopPropagation()));
         noktaKoy(s, el, h);
       });
-      (s.veri.infoHotspots || []).forEach((h) => {
-        const el = document.createElement("div");
-        el.className = "bilgi-nokta";
-        const t = metin(h.title), x = metin(h.text);
-        el.textContent = t;
-        if (x) { const k = document.createElement("small"); k.textContent = x; el.appendChild(k); }
-        noktaKoy(s, el, h);
-      });
     }
-
-    // oda listesi
-    const liste = $("#odalar");
-    sahneler.forEach((s) => {
-      const li = document.createElement("li");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = s.ad;
-      b.dataset.id = s.veri.id;
-      b.addEventListener("click", () => gec(s));
-      li.appendChild(b);
-      liste.appendChild(li);
-    });
 
     // otomatik döndürme
     const donme = M.autorotate({ yawSpeed: 0.03, targetPitch: 0, targetFov: Math.PI / 2 });
@@ -208,11 +187,6 @@
       onYukleZamani = setTimeout(() => onYukle(s), 1500);
       planKutu.querySelectorAll(".plan-oda").forEach((o) => o.classList.toggle("simdiki", o.dataset.sahne === s.veri.id));
       $("#t-oda").textContent = s.ad;
-      liste.querySelectorAll("button").forEach((b) => {
-        const bu = b.dataset.id === s.veri.id;
-        b.setAttribute("aria-current", String(bu));
-        if (bu) b.scrollIntoView({ block: "nearest", inline: "nearest" });
-      });
       try { history.replaceState(null, "", "#" + s.veri.id); } catch (e) { /* önemli değil */ }
       donGuncelle();
     }
