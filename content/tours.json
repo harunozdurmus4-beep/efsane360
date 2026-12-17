@@ -11,6 +11,24 @@
       "not": "Tur site içinde, 'a blok 3+1 14-7 daire.zip' dosyasından. Dış bağlantı (url) 04.12.2026'da 404 veriyordu; kullanılmıyor."
     },
     {
+      "anahtar": "a-2+1-2-5",
+      "blok": "A Blok",
+      "tip": "2+1",
+      "daireler": "2-5",
+      "klasor": "turlar/a-2-5",
+      "aktif": true,
+      "not": "Tur site içinde, 'efsane-a-blok-21-dare-2-5.zip' dosyasından."
+    },
+    {
+      "anahtar": "a-2+1-3-6",
+      "blok": "A Blok",
+      "tip": "2+1",
+      "daireler": "3-6",
+      "klasor": "turlar/a-3-6",
+      "aktif": true,
+      "not": "Tur site içinde, 'efsane-a-blok-dare-3-6-21.zip' dosyasından."
+    },
+    {
       "anahtar": "b-2+1",
       "blok": "B Blok",
       "tip": "2+1",

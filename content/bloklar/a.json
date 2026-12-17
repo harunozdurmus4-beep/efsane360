@@ -13,33 +13,272 @@
       "kat_plani": "assets/planlar/a-1-4-7-kat.jpg",
       "daire_plani": "assets/planlar/a-1-4-7-daire.jpg",
       "mahaller": [
-        { "ad": "HOL", "m2": 13 },
-        { "ad": "SALON", "m2": 25 },
-        { "ad": "MUTFAK", "m2": 13 },
-        { "ad": "EB. YATAK ODASI", "m2": 17 },
-        { "ad": "YATAK ODASI", "m2": 18 },
-        { "ad": "YATAK ODASI", "m2": 13 },
-        { "ad": "BANYO", "m2": 5 },
-        { "ad": "EB. BANYO", "m2": 6 },
-        { "ad": "BALKON", "m2": 5 },
-        { "ad": "BALKON", "m2": 5 }
+        {
+          "ad": "HOL",
+          "m2": 13
+        },
+        {
+          "ad": "SALON",
+          "m2": 25
+        },
+        {
+          "ad": "MUTFAK",
+          "m2": 13
+        },
+        {
+          "ad": "EB. YATAK ODASI",
+          "m2": 17
+        },
+        {
+          "ad": "YATAK ODASI",
+          "m2": 18
+        },
+        {
+          "ad": "YATAK ODASI",
+          "m2": 13
+        },
+        {
+          "ad": "BANYO",
+          "m2": 5
+        },
+        {
+          "ad": "EB. BANYO",
+          "m2": 6
+        },
+        {
+          "ad": "BALKON",
+          "m2": 5
+        },
+        {
+          "ad": "BALKON",
+          "m2": 5
+        }
       ],
       "net": 120,
       "brut": 135,
       "genel_brut": 155,
       "plan_odalari": [
-        { "ad": "Salon", "sahne": "0-salon-360", "alan": "9.5 13 37.5 40.5" },
-        { "ad": "Mutfak", "sahne": "1-mutfak-360", "alan": "22 61 43.5 79" },
-        { "ad": "Ebeveyn Yatak Odası", "sahne": "2-e-yatak-odasi-360", "alan": "56 58 81.5 79.5" },
-        { "ad": "Yatak Odası", "sahne": "3-yatak-odasi-1-360", "alan": "62 35.5 89.5 57" },
-        { "ad": "Yatak Odası", "sahne": "4-yatak-odasi-2-360", "alan": "14 42 37.5 60" },
-        { "ad": "Ebeveyn Banyo", "sahne": "5-ebanyo-360", "alan": "44 58.5 55.5 79.5" },
-        { "ad": "Banyo", "sahne": "6-banyo-360", "alan": "44 45.5 55.5 58" },
-        { "ad": "Hol", "sahne": "7-hol-1-360", "alan": "55.5 31.5 61 57" },
-        { "ad": "Hol", "sahne": "8-hol-2-360", "alan": "43.5 32 55.5 45" },
-        { "ad": "Hol", "sahne": "9-hol-3-360", "alan": "38 32 43.5 58" }
+        {
+          "ad": "Salon",
+          "sahne": "0-salon-360",
+          "alan": "9.5 13 37.5 40.5"
+        },
+        {
+          "ad": "Mutfak",
+          "sahne": "1-mutfak-360",
+          "alan": "22 61 43.5 79"
+        },
+        {
+          "ad": "Ebeveyn Yatak Odası",
+          "sahne": "2-e-yatak-odasi-360",
+          "alan": "56 58 81.5 79.5"
+        },
+        {
+          "ad": "Yatak Odası",
+          "sahne": "3-yatak-odasi-1-360",
+          "alan": "62 35.5 89.5 57"
+        },
+        {
+          "ad": "Yatak Odası",
+          "sahne": "4-yatak-odasi-2-360",
+          "alan": "14 42 37.5 60"
+        },
+        {
+          "ad": "Ebeveyn Banyo",
+          "sahne": "5-ebanyo-360",
+          "alan": "44 58.5 55.5 79.5"
+        },
+        {
+          "ad": "Banyo",
+          "sahne": "6-banyo-360",
+          "alan": "44 45.5 55.5 58"
+        },
+        {
+          "ad": "Hol",
+          "sahne": "7-hol-1-360",
+          "alan": "55.5 31.5 61 57"
+        },
+        {
+          "ad": "Hol",
+          "sahne": "8-hol-2-360",
+          "alan": "43.5 32 55.5 45"
+        },
+        {
+          "ad": "Hol",
+          "sahne": "9-hol-3-360",
+          "alan": "38 32 43.5 58"
+        }
       ],
       "tur": "a-3+1"
+    },
+    {
+      "id": "2-5",
+      "daireler": "2-5",
+      "tip": "2+1",
+      "kat_plani": "assets/planlar/a-2-5-kat.jpg",
+      "daire_plani": "assets/planlar/a-2-5-daire.jpg",
+      "mahaller": [
+        {
+          "ad": "HOL",
+          "m2": 10
+        },
+        {
+          "ad": "SALON",
+          "m2": 15
+        },
+        {
+          "ad": "MUTFAK",
+          "m2": 13
+        },
+        {
+          "ad": "EB. YATAK ODASI",
+          "m2": 18
+        },
+        {
+          "ad": "YATAK ODASI",
+          "m2": 15
+        },
+        {
+          "ad": "BANYO",
+          "m2": 6
+        },
+        {
+          "ad": "EB. BANYO",
+          "m2": 5
+        },
+        {
+          "ad": "BALKON",
+          "m2": 5
+        }
+      ],
+      "net": 85,
+      "brut": 95,
+      "genel_brut": 110,
+      "plan_odalari": [
+        {
+          "ad": "Salon",
+          "sahne": "0-salon-360",
+          "alan": "42 54.2 83 73.8"
+        },
+        {
+          "ad": "Mutfak",
+          "sahne": "1-mutfak-360",
+          "alan": "26.2 13.5 62 34.8"
+        },
+        {
+          "ad": "Ebeveyn Yatak Odası",
+          "sahne": "2-e-yatak-odasi-360",
+          "alan": "43 74.5 83.2 94.8"
+        },
+        {
+          "ad": "Yatak Odası",
+          "sahne": "3-yatak-odasi-360",
+          "alan": "36.9 34.5 76.3 50.2"
+        },
+        {
+          "ad": "Ebeveyn Banyo",
+          "sahne": "4-e-banyo-360",
+          "alan": "26.2 74.5 42.5 94.8"
+        },
+        {
+          "ad": "Banyo",
+          "sahne": "5-banyo-360",
+          "alan": "3.2 26.9 25.3 45.3"
+        },
+        {
+          "ad": "Hol",
+          "sahne": "6-hol-360",
+          "alan": "26.2 36 36.5 74"
+        }
+      ],
+      "tur": "a-2+1-2-5"
+    },
+    {
+      "id": "3-6",
+      "daireler": "3-6",
+      "tip": "2+1",
+      "kat_plani": "assets/planlar/a-3-6-kat.jpg",
+      "daire_plani": "assets/planlar/a-3-6-daire.jpg",
+      "mahaller": [
+        {
+          "ad": "HOL",
+          "m2": 12
+        },
+        {
+          "ad": "SALON",
+          "m2": 16
+        },
+        {
+          "ad": "MUTFAK",
+          "m2": 9
+        },
+        {
+          "ad": "EB. YATAK ODASI",
+          "m2": 13
+        },
+        {
+          "ad": "YATAK ODASI",
+          "m2": 9
+        },
+        {
+          "ad": "BANYO",
+          "m2": 6
+        },
+        {
+          "ad": "EB. BANYO",
+          "m2": 7
+        },
+        {
+          "ad": "BALKON",
+          "m2": 5
+        }
+      ],
+      "net": 75,
+      "brut": 90,
+      "genel_brut": 100,
+      "plan_odalari": [
+        {
+          "ad": "Salon",
+          "sahne": "0-salon-360",
+          "alan": "17 60.7 49.4 89.3"
+        },
+        {
+          "ad": "Mutfak",
+          "sahne": "1-mutfak-360",
+          "alan": "35.9 20.6 58.5 40.7"
+        },
+        {
+          "ad": "Ebeveyn Yatak Odası",
+          "sahne": "2-e-yatak-odasi-360",
+          "alan": "58.5 20.6 78.1 56.5"
+        },
+        {
+          "ad": "Yatak Odası",
+          "sahne": "3-yatak-odasi-360",
+          "alan": "23.7 41.5 49.4 59.3"
+        },
+        {
+          "ad": "Hol",
+          "sahne": "4-hol-1--360",
+          "alan": "58.5 60.7 95.2 69.5"
+        },
+        {
+          "ad": "Hol",
+          "sahne": "5-hol-2-360",
+          "alan": "50.4 41.5 58.5 69.5"
+        },
+        {
+          "ad": "Ebeveyn Banyo",
+          "sahne": "6-ebanyo-360",
+          "alan": "78.9 20.6 95.9 36.2"
+        },
+        {
+          "ad": "Banyo",
+          "sahne": "7-banyo-360",
+          "alan": "43.8 70.6 59.3 89.3"
+        }
+      ],
+      "tur": "a-2+1-3-6"
     }
   ]
 }
